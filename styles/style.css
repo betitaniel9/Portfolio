@@ -1206,6 +1206,17 @@ body.is-intro .nav-logo {
   width: fit-content;
 }
 
+/* Process cards only reveal one by one on phones (see Small screens);
+   on wider screens the whole block reveals together */
+@media (min-width: 761px) {
+  .step[data-reveal] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    will-change: auto;
+  }
+}
+
 /* Smooth scrolling for the nav links */
 html {
   scroll-behavior: smooth;
@@ -1421,6 +1432,14 @@ html {
 
   .step {
     min-height: 0;
+  }
+
+  /* Phones: the cards are stacked, so each one reveals on its own
+     instead of the whole block at once (the block keeps its parallax) */
+  .steps-wrap[data-reveal] {
+    opacity: 1;
+    translate: 0 var(--py, 0px);
+    scale: none;
   }
 
   /* 16px+ stops iPhones zooming in when a field is tapped */
